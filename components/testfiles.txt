@@ -1,0 +1,155 @@
+#THESE TESTS WILL ONLY WORK if each file is using relative imports. As of now, every file is using absolute imports
+
+==================================================
+testing passive_buzzer.py
+==================================================
+
+import time
+import RPi.GPIO as GPIO
+from pin_number import PinNumber
+from passive_buzzer import PassiveBuzzer
+
+def test_passive_buzzer():
+    # Test PassiveBuzzer class with GPIO pin 17
+    print("Testing PassiveBuzzer class...")
+    
+    # Step 1: Initialize PinNumber and PassiveBuzzer with a frequency of 1000 Hz
+    buzzer_pin = PinNumber(4)  # Create a PinNumber instance for GPIO 17
+    buzzer = PassiveBuzzer(buzzer_pin, frequency=1000)  # Create PassiveBuzzer instance
+    
+    # Step 2: Start the buzzer with the initial frequency (1000 Hz) and 50% duty cycle
+    print("Starting buzzer at 1000 Hz...")
+    buzzer.start()
+    time.sleep(2)  # Buzzer will sound for 2 seconds
+    
+    # Step 3: Change frequency to 1500 Hz and restart buzzer
+    print("Changing frequency to 1500 Hz...")
+    buzzer.setFrequency(1500)  # Change frequency to 1500 Hz
+    buzzer.start()  # Restart buzzer with the new frequency
+    time.sleep(2)  # Buzzer will sound for another 2 seconds
+    
+    # Step 4: Set the power to 75% and restart buzzer
+    print("Setting power to 75% and restarting buzzer...")
+    buzzer.setPower(75)  # Change power to 75%
+    buzzer.start()  # Restart buzzer with new power setting
+    time.sleep(2)  # Buzzer will sound for another 2 seconds
+    
+    # Step 5: Change frequency to 2000 Hz and stop the buzzer after 2 seconds
+    print("Changing frequency to 2000 Hz and stopping buzzer...")
+    buzzer.setFrequency(2000)  # Change frequency to 2000 Hz
+    time.sleep(2)  # Let the buzzer sound for 2 seconds
+    buzzer.stop()  # Stop the buzzer
+    
+    # Step 6: Clean up resources (stop the buzzer and GPIO)
+    print("Cleaning up GPIO and stopping buzzer...")
+    buzzer.cleanup()  # Clean up GPIO and stop the buzzer
+
+if __name__ == "__main__":
+    try:
+        test_passive_buzzer()  # Run the test function
+    except Exception as e:
+        print(f"An error occurred during testing: {e}")
+        
+==================================================
+testing ultrasonic_sensor.py
+==================================================
+
+
+import time
+import RPi.GPIO as GPIO
+from pin_number import PinNumber
+from ultrasonic_sensor import UltrasonicSensor  # Assuming UltrasonicSensor class is in ultrasonic_sensor.py
+
+def test_ultrasonic_sensor():
+    # Test UltrasonicSensor class with GPIO pins for Trigger and Echo
+    print("Testing UltrasonicSensor class...")
+    
+    # Step 1: Initialize PinNumber and UltrasonicSensor with correct GPIO pins
+    trigger_pin = PinNumber(11)  # Create a PinNumber instance for GPIO 11 (Trigger)
+    echo_pin = PinNumber(9)      # Create a PinNumber instance for GPIO 9 (Echo)
+    sensor = UltrasonicSensor(trigger_pin, echo_pin)  # Create UltrasonicSensor instance
+    
+    # Step 2: Test sending a pulse
+    print("Sending pulse to trigger the sensor...")
+    sensor.send_pulse()  # Send a pulse to trigger the sensor
+    time.sleep(1)  # Wait for a short moment before measuring distance
+    
+    # Step 3: Test measuring distance and check if the result is reasonable
+    print("Measuring distance...")
+    distance = sensor.measure_distance()  # Measure distance
+    print(f"Measured Distance: {distance} cm")
+    
+    # Step 4: Measure distance multiple times for consistency
+    print("Measuring distance multiple times for consistency...")
+    for i in range(5):
+        distance = sensor.measure_distance()  # Measure distance again
+        print(f"Test {i+1}: Distance = {distance} cm")
+        time.sleep(1)  # Wait for a second between tests
+    
+    # Step 5: Check if the distance is within a reasonable range (e.g., 2-400 cm)
+    print("Checking if distance is within valid range (2-400 cm)...")
+    for i in range(5):
+        distance = sensor.measure_distance()  # Measure distance
+        if distance < 2 or distance > 400:
+            print(f"Warning: Invalid distance detected: {distance} cm")
+        else:
+            print(f"Test {i+1}: Valid distance: {distance} cm")
+        time.sleep(1)  # Wait for a second between tests
+    
+    # Step 6: Clean up resources (GPIO)
+    print("Cleaning up GPIO...")
+    sensor.cleanup()  # Clean up GPIO configuration for the sensor
+
+if __name__ == "__main__":
+    try:
+        test_ultrasonic_sensor()  # Run the test function
+    except Exception as e:
+        print(f"An error occurred during testing: {e}")
+        
+==================================================
+testing led.py
+==================================================
+
+
+import time
+import RPi.GPIO as GPIO
+from pin_number import PinNumber
+from led import LED  # Assuming the LED class is in led.py
+
+def test_led():
+    # Test LED class with GPIO 3
+    print("Testing LED class...")
+
+    # Step 1: Initialize PinNumber and LED with GPIO 3
+    led_pin = PinNumber(3)  # GPIO 3 for the LED
+    led = LED(led_pin)  # Create LED instance
+
+    # Step 2: Turn the LED on and verify if it turns on
+    print("Turning LED ON...")
+    led.turn_on()  # Turn the LED on
+    time.sleep(1)  # Wait for 1 second
+    
+    # Step 3: Turn the LED off and verify if it turns off
+    print("Turning LED OFF...")
+    led.turn_off()  # Turn the LED off
+    time.sleep(1)  # Wait for 1 second
+
+    # Step 4: Toggle the LED (should turn it on since it's off)
+    print("Toggling LED (Should turn on)...")
+    led.toggle()  # Toggle the LED on
+    time.sleep(1)  # Wait for 1 second
+
+    # Step 5: Toggle the LED again (should turn it off)
+    print("Toggling LED (Should turn off)...")
+    led.toggle()  # Toggle the LED off
+    time.sleep(1)  # Wait for 1 second
+
+    # Step 6: Clean up resources (GPIO)
+    print("Cleaning up GPIO...")
+    led.cleanup()  # Clean up GPIO for the LED
+
+if __name__ == "__main__":
+    try:
+        test_led()  # Run the test function
+    except Exception as e:
+        print(f"An error occurred during testing: {e}")
