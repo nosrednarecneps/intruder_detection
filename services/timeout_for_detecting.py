@@ -1,9 +1,5 @@
 from datetime import datetime
 
-
-env_path = Path(__file__).resolve().parent.parent / 'config' / 'config.env'
-load_dotenv(dotenv_path=env_path)
-
 class TimeoutForDetecting():
 	def __init__(self):
 		current_time = datetime.now()
