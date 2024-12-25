@@ -1,0 +1,43 @@
+-Program Plan-
+
+Main Screen Options
+ - Start Program
+ - Settings
+ - Exit Program
+
+
+In Start Program:
+ 1. Option to use default options or to change Settings (refer to Main Screen Options)
+   - Default Distance
+   - Time/Date for ending Detecting Program
+   - Email to send Emergency Email Message
+     - Option to Continue Program or Terminate Program using Email
+ 2. Start Program -> Exit Program or End Signal Timeout
+
+In Settings:
+ - Options to Set or Change
+   - Default Distance
+   - Time/Date for ending Detecting Program
+   - Email to send Emergency Email Message
+     - Option to Continue Program or Terminate Program using Email
+
+Classes To Build
+ - In services
+   - Class for setting Time and Date
+   - Class for setting account Email
+   - Class for handling logic with starting a program (child class of Detection)
+   - Class for sending and receiving emails from an email (either simulation or not starting out)
+ - In console
+   - Class for comparing inputs of user
+    - One function will validate if the user wants to return to the homepage or not
+      - If not, execute function from parameter
+   - Class for interacting with Start Program option
+   - Class for interacting with Settings option
+   - Class for interacting with Exit Program option
+   - Class for simply helping out the user with navigation
+   - Class for bringing all classes into one console service
+
+
+
+
+

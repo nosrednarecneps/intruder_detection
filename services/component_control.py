@@ -4,12 +4,10 @@ from pathlib import Path
 
 from components.led import LED
 from components.passive_buzzer import PassiveBuzzer
-from components.ultrasonic_sensor import UltrasonicSensor
 from components.pin_number import PinNumber
 
 import asyncio
 from services.signal_handler_interface import SignalHandlerInterface
-from services.repeat_task import RepeatTask
 
 # Adjust path to point to the config folder (one level up, then into the config directory)
 env_path = Path(__file__).resolve().parent.parent / 'config' / 'config.env'
@@ -24,12 +22,9 @@ class ComponentControl(SignalHandlerInterface):
 		self.interval = interval
 		self.beeps_per_interval = beeps_per_interval
 		
-		self.echo_pin = PinNumber(int(os.getenv('ECHO_PIN')))
 		self.buzzer_pin = PinNumber(int(os.getenv('BUZZER_PIN')))
-		self.trig_pin = PinNumber(int(os.getenv('TRIG_PIN')))
 		self.led_pin = PinNumber(int(os.getenv('LED_PIN')))
 		
-		self.sensor = UltrasonicSensor(self.trig_pin, self.echo_pin)
 		self.buzzer = PassiveBuzzer(self.buzzer_pin, frequency=100)
 		self.led = LED(self.led_pin)
 		
