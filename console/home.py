@@ -1,11 +1,13 @@
 from console.navigate import Navigate
 from console.help import Help
 from console.homepage_help import HomepageHelp
+from console.settings import Settings
 
 
 class Home(Navigate):
 	def __init__(self):
 		self.homepage_help = HomepageHelp()
+		self.settings = Settings()
 		self.start_command = "start"
 		self.settings_command = "settings"
 		super().__init__()
@@ -33,7 +35,3 @@ class Home(Navigate):
 			print("Settings function...")
 		else:
 			pass
-
-
-home = Home()
-home.getPage()

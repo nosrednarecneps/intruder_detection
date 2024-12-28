@@ -3,14 +3,12 @@ import os
 from pathlib import Path
 
 from services.send_email import SendEmail
-
-env_path = Path(__file__).resolve().parent.parent / 'config' / 'config.env'
-
-load_dotenv(dotenv_path=env_path)
+from services.env_manager import EnvManager
 
 class EmailSetup():
 	def __init__(self):
-		self.email = os.getenv('EMAIL')
+		self.env_manager = EnvManager()
+		self.email = self.env_manager.getEnv('EMAIL')
 		self.verified = False
 		self.send_email = SendEmail()
 		self.verification_code = self.send_email.generate_verification_code()
@@ -22,7 +20,8 @@ class EmailSetup():
 		return self.email
 		
 	def setEmail(self, newEmail):
-		self.email = newEmail
+		self.env_manager.setEnv('EMAIL', newEmail)
+		self.email = self.env_manager.getEnv('EMAIL')
 		self.verified = False
 		
 	def sendVerification(self, newEmail):

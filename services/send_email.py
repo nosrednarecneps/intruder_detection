@@ -5,14 +5,13 @@ from pathlib import Path
 import smtplib
 import random
 
-env_path = Path(__file__).resolve().parent.parent / 'config' / 'config.env'
-
-load_dotenv(dotenv_path=env_path)
+from services.env_manager import EnvManager
 
 class SendEmail:
 	def __init__(self):
-		self.server_email = os.getenv('SERVER_EMAIL')
-		self.password = os.getenv('PASSWORD')
+		self.env_manager = EnvManager()
+		self.server_email = self.env_manager.getEnv('SERVER_EMAIL')
+		self.password = self.env_manager.getEnv('PASSWORD')
 	
 	def generate_verification_code(self):
 		return random.randint(100000, 999999)
