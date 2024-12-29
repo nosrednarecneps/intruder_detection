@@ -1,18 +1,32 @@
 import asyncio
+import ast
 from abc import ABC, abstractmethod
+
+from services.env_manager import EnvManager
 
 class SignalHandlerInterface(ABC):
     """
     An abstract base class to handle signals with a timeout.
     Child classes must implement the `receive_signal` method.
     """
-    def __init__(self, wait_time: int):
-        self.wait_time = wait_time  # Store wait_time as an instance variable
-        self.signalReceived = False
-    
+    def __init__(self):
+        env_manager = EnvManager()
+        self.wait_time = float(env_manager.getEnv('WAIT_TIME')) # Store wait_time as an instance variable
+        self.signalReceived = ast.literal_eval(env_manager.getEnv('SIGNAL_RECEIVED'))
+        
+    def getWaitTime(self):
+        return self.wait_time
+        
+    def setWaitTime(self, new_wait_time):
+        self.wait_time = env_manager.setEnv('WAIT_TIME', str(new_wait_time))
+        self.wait_time = float(env_manager.getEnv('WAIT_TIME'))
+        
+    def getSignalReceived(self):
+        return self.wait_time
+        
     def receive_signal(self):
-        self.signalReceived = True
-        pass
+        env_manager.setEnv('SIGNAL_RECEIVED', 'True')
+        self.signalReceived = ast.literal_eval(env_manager.getEnv('SIGNAL_RECEIVED'))
 
     async def timeout(self):
         """
