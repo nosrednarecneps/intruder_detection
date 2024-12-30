@@ -1,25 +1,22 @@
-from components.pin_number import PinNumber
-from services.component_control import ComponentControl
-from services.set_distance import SetDistance
+from services.distance_manager import DistanceManager
+from services.email_setup import EmailSetup
+from services.send_email import SendEmail
 
 import asyncio
 
-class Detection(ComponentControl):
-    def __init__(self, wait_time: int, interval: float, buzzer_delay: float, beeps_per_interval: int, defaultDistance: float, distanceChange: float, checkTime: float):
-        super().__init__(wait_time=10, interval=0.9, buzzer_delay=0.2, beeps_per_interval=2)
-        
-        self.set_distance = SetDistance()
-        
-        self.defaultDistance = 
-        self.distanceChange = distanceChange
-        self.checkTime = checkTime
-
+class Detection(DistanceManager):
+    def __init__(self):
+        super().__init__()
+        self.send_email = SendEmail()
+        self.email_setup = EmailSetup()
+        self.email = self.email_setup.getEmail()
+        self.checkTime = int(self.env_manager.getEnv('CHECK_TIME'))
         self.scanning = False
         self.bigChangeInDistance = False
         
     def scan(self):
-        distance = self.sensor.measure_distance()
-        if distance > (self.defaultDistance + self.distanceChange) or distance < (self.defaultDistance - self.distanceChange):
+        distance = self.scanDistance()
+        if distance > (self.default_distance + self.change_distance) or distance < (self.default_distance - self.change_distance):
             self.bigChangeInDistance = True
     
     async def start(self):
@@ -27,7 +24,7 @@ class Detection(ComponentControl):
         while self.scanning:
             self.scan()
             if self.bigChangeInDistance:
-                await self.timeout()  # Use the timeout method from ComponentControl
+                await self.send_email.send_alert(self.email)
                 self.scanning = False
             else:
                 await asyncio.sleep(self.checkTime)  # Use asyncio.sleep instead of synchronous sleep
@@ -35,7 +32,14 @@ class Detection(ComponentControl):
     def stop(self):
         self.scanning = False
         
-    def setDefaultDistance():
+
+detection = Detection()
+async def main():
+    await detection.start()
+    
+asyncio.run(main())
+
+    
         
 
 			 

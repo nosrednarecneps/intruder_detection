@@ -10,9 +10,9 @@ class SignalHandlerInterface(ABC):
     Child classes must implement the `receive_signal` method.
     """
     def __init__(self):
-        env_manager = EnvManager()
-        self.wait_time = float(env_manager.getEnv('WAIT_TIME')) # Store wait_time as an instance variable
-        self.signalReceived = ast.literal_eval(env_manager.getEnv('SIGNAL_RECEIVED'))
+        self.env_manager = EnvManager()
+        self.wait_time = float(self.env_manager.getEnv('WAIT_TIME')) 
+        self.signalReceived = False
         
     def getWaitTime(self):
         return self.wait_time
@@ -21,12 +21,8 @@ class SignalHandlerInterface(ABC):
         self.wait_time = env_manager.setEnv('WAIT_TIME', str(new_wait_time))
         self.wait_time = float(env_manager.getEnv('WAIT_TIME'))
         
-    def getSignalReceived(self):
-        return self.wait_time
-        
     def receive_signal(self):
-        env_manager.setEnv('SIGNAL_RECEIVED', 'True')
-        self.signalReceived = ast.literal_eval(env_manager.getEnv('SIGNAL_RECEIVED'))
+        self.signalReceived = True
 
     async def timeout(self):
         """

@@ -3,8 +3,12 @@ from dotenv import load_dotenv
 from pathlib import Path
 
 class EnvManager:
-	def __init__(self, env_file_path=None):
-		self.env_file_path = env_file_path or Path(__file__).resolve().parent.parent / 'config' / 'config.env'
+	def __init__(self, file_name=None):
+		self.env_file_path = file_name
+		if file_name is None:
+			self.env_file_path = Path(__file__).resolve().parent.parent / 'config' / 'config.env'
+		else:
+			self.env_file_path = Path(__file__).resolve().parent.parent / 'config' / file_name
 		load_dotenv(dotenv_path=self.env_file_path)
 	
 	def getEnv(self, key):

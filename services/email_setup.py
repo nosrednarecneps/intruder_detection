@@ -15,7 +15,10 @@ class EmailSetup():
 		self.verification_code = self.send_email.generate_verification_code()
 
 	def getEmail(self):
-		return self.email
+		if self.verified:
+			return self.email
+		else:
+			raise ValueError("Email is not verified")
 		
 	def setEmail(self, newEmail):
 		self.env_manager.setEnv('EMAIL', newEmail)

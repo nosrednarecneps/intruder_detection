@@ -1,7 +1,3 @@
-from dotenv import load_dotenv
-import os
-from pathlib import Path
-
 import smtplib
 import random
 
@@ -9,7 +5,7 @@ from services.env_manager import EnvManager
 
 class SendEmail:
 	def __init__(self):
-		self.env_manager = EnvManager()
+		self.env_manager = EnvManager('server.env')
 		self.server_email = self.env_manager.getEnv('SERVER_EMAIL')
 		self.password = self.env_manager.getEnv('PASSWORD')
 	
@@ -40,4 +36,9 @@ Subject: {subject}
 	def send_verification_code(self, recipient_email, verification_code):
 		subject = "Your Verification Code"
 		body = f"Your verification code is: {verification_code}"
+		self.send_email(recipient_email, subject, body)
+		
+	def send_alert(self, recipient_email):
+		subject = "ALERT, ALERT!"
+		body = "We have detected motion from your IDD! Please check IDD to disable alert, or contact authorities immediately!"
 		self.send_email(recipient_email, subject, body)
