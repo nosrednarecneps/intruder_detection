@@ -2,6 +2,8 @@ from services.distance_manager import DistanceManager
 from services.email_setup import EmailSetup
 from services.send_email import SendEmail
 
+import time
+
 import asyncio
 
 class Detection(DistanceManager):
@@ -28,16 +30,13 @@ class Detection(DistanceManager):
                 self.scanning = False
             else:
                 await asyncio.sleep(self.checkTime)  # Use asyncio.sleep instead of synchronous sleep
+                
+    def getScanning(self):
+        return self.scanning
     
     def stop(self):
         self.scanning = False
         
-
-detection = Detection()
-async def main():
-    await detection.start()
-    
-asyncio.run(main())
 
     
         

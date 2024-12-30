@@ -14,12 +14,12 @@ class Navigate(ABC):
 		self.home_command = self.commands.getHome()
 		
 	@abstractmethod
-	def compareInput(self, user_input):
-		self.sourceCommandCheck(user_input)
+	async def compareInput(self, user_input):
+		await self.sourceCommandCheck(user_input)
 			
-	def sourceCommandCheck(self, user_input):
+	async def sourceCommandCheck(self, user_input):
 		if user_input == self.home_command:
-			self.getPage()
+			await self.getHomePage()
 		elif user_input == self.help_command:
 			self.helpMessage()
 		elif user_input == self.exit_command:
@@ -28,9 +28,13 @@ class Navigate(ABC):
 	@abstractmethod
 	def helpMessage(self):
 		pass
+		
+	@abstractmethod
+	def getHomePage(self):
+		pass
 	
 	@abstractmethod
-	def getPage(self):
+	async def getPage(self):
 		pass
 		
 	def exitFunction(self):

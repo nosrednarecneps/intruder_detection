@@ -6,12 +6,12 @@ class PassiveBuzzer:
     def __init__(self, pin_number: PinNumber, frequency: int = 1000):
         """Initialize the Passive Buzzer with a specific pin and frequency."""
         self.pin_number = pin_number
-        self.control_pin = ControlPin(self.pin_number)  # Use ControlPin to manage the pin
-        self.control_pin.set_direction(GPIO.OUT)  # Set the pin direction to output
-        self.control_pin.assign_gpio_pin()  # Assign the pin to a GPIO pin on the Raspberry Pi
-        self._frequency = frequency  # Set the initial frequency to 1000 Hz
-        self._power = 50  # Set initial power to 50% duty cycle
-        self.pwm = GPIO.PWM(self.pin_number.pin, self._frequency)  # Initialize PWM on the pin
+        self.control_pin = ControlPin(self.pin_number)
+        self.control_pin.set_direction(GPIO.OUT)
+        self.control_pin.assign_gpio_pin() 
+        self._frequency = frequency
+        self._power = 50 
+        self.pwm = GPIO.PWM(self.pin_number.pin, self._frequency)
 
     def setPower(self, power):
         """Set the power (duty cycle) of the passive buzzer."""

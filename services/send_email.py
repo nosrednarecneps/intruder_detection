@@ -22,7 +22,7 @@ Subject: {subject}
 """
 		return email_content
 	
-	def send_email(self, recipient_email, subject, body):
+	async def send_email(self, recipient_email, subject, body):
 		try:
 			with smtplib.SMTP('smtp.gmail.com', 587) as server:
 				server.starttls()  # Encrypt the connection
@@ -33,12 +33,14 @@ Subject: {subject}
 		except Exception as e:
 			print(f"Failed to send email: {e}")
 	
-	def send_verification_code(self, recipient_email, verification_code):
+	async def send_verification_code(self, recipient_email, verification_code):
 		subject = "Your Verification Code"
 		body = f"Your verification code is: {verification_code}"
-		self.send_email(recipient_email, subject, body)
+		await self.send_email(recipient_email, subject, body)
 		
-	def send_alert(self, recipient_email):
+	async def send_alert(self, recipient_email):
 		subject = "ALERT, ALERT!"
 		body = "We have detected motion from your IDD! Please check IDD to disable alert, or contact authorities immediately!"
-		self.send_email(recipient_email, subject, body)
+		await self.send_email(recipient_email, subject, body)
+		
+

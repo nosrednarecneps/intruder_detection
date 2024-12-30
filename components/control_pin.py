@@ -39,7 +39,6 @@ class ControlPin:
             raise ValueError("Cannot activate pin, direction is not GPIO.OUT")
         
         GPIO.output(self.pin_number.pin, GPIO.HIGH)  # Use self.pin_number.pin
-        print(f"Pin {self.pin_number.pin} activated (set to HIGH).")
 
     def deactivate_pin(self):
         """Deactivate the GPIO pin (set it LOW). This is only for output pins."""
@@ -47,7 +46,6 @@ class ControlPin:
             raise ValueError("Cannot deactivate pin, direction is not GPIO.OUT")
         
         GPIO.output(self.pin_number.pin, GPIO.LOW)  # Use self.pin_number.pin
-        print(f"Pin {self.pin_number.pin} deactivated (set to LOW).")
     
     def cleanup(self):
         """Clean up the GPIO configuration."""
