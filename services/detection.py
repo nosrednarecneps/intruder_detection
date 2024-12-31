@@ -11,6 +11,7 @@ class Detection(DistanceManager):
         super().__init__()
         self.send_email = SendEmail()
         self.email_setup = EmailSetup()
+        
         self.email = self.email_setup.getEmail()
         self.checkTime = int(self.env_manager.getEnv('CHECK_TIME'))
         self.scanning = False
@@ -30,6 +31,8 @@ class Detection(DistanceManager):
                 self.scanning = False
             else:
                 await asyncio.sleep(self.checkTime)  # Use asyncio.sleep instead of synchronous sleep
+                
+                
                 
     def getScanning(self):
         return self.scanning
