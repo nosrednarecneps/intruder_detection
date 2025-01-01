@@ -5,12 +5,14 @@ from console.navigate import Navigate
 from console.help import Help
 from console.homepage_help import HomepageHelp
 from console.start import Start
+from console.settings import Settings
 
 
 class Home(Navigate):
 	def __init__(self):
 		self.homepage_help = HomepageHelp()
 		self.start = Start()
+		self.settings = Settings()
 		self.start_command = "start"
 		self.settings_command = "settings"
 		super().__init__()
@@ -36,5 +38,5 @@ class Home(Navigate):
 		if user_input == self.start_command:
 			await self.start.getPage()
 		elif user_input == self.settings_command:
-			print("Settings function...")
+			await self.settings.getPage()
 

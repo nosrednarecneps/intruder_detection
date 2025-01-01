@@ -2,23 +2,20 @@ import asyncio
 import aioconsole
 
 from console.navigate import Navigate
-from console.help import Help
 from console.startpage_help import StartpageHelp
-from services.detection import Detection
 
 class Start(Navigate):
 	def __init__(self):
-		self.detection = Detection()
 		self.startpage_help = StartpageHelp()
+		self.begin_command = "begin"
 		self.stop_command = "stop"
-		self.start_command = "start"
 		self.is_scanning = False
 		self.is_homepage = False
 		super().__init__()
 		
 	async def compareInput(self, user_input):
 		await self.sourceCommandCheck(user_input)
-		if user_input == self.start_command:
+		if user_input == self.begin_command:
 			self.is_scanning = True
 			await self.startDetection()
 			

@@ -11,8 +11,6 @@ class TimeoutForDetecting():
 		self.day = int(self.env_manager.getEnv('DAY'))
 		self.month = int(self.env_manager.getEnv('MONTH'))
 		self.year = int(self.env_manager.getEnv('YEAR'))
-		
-		self.setTimeoutToCurrentDate()
 	
 	def setTimeoutToCurrentDate(self):
 		current_time = self.getCurrentDate()
@@ -35,7 +33,7 @@ class TimeoutForDetecting():
 		return datetime.now()
 	
 	def getTimeoutDate(self):
-		return datetime(self.year, self.month, self.day, self.hour, self.minute, self.second)
+		return datetime(self.year, self.month, self.day, self.hour, self.minute, self.sec)
 	
 	def getSec(self):
 		return self.sec
@@ -54,7 +52,7 @@ class TimeoutForDetecting():
 		
 	def setSec(self, newSec):
 		if isinstance(newSec, int):
-			if newSec < 60 or newSec > 0:
+			if newSec < 60 or newSec >= 0:
 				self.sec = newSec
 			else:
 				print("Invalid second, must be between 1 and 60")
@@ -63,7 +61,7 @@ class TimeoutForDetecting():
 		
 	def setMinute(self, newMinute):
 		if isinstance(newMinute, int):
-			if newMinute < 60 or newMinute > 0:
+			if newMinute < 60 or newMinute >= 0:
 				self.minute = newMinute
 			else:
 				print("Invalid second, must be between 1 and 60")

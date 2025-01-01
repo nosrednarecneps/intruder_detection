@@ -9,7 +9,7 @@ class StartpageHelp(Message):
 		message = (
 			f"{self.divider}\n"
 			f"These commands will:\n"
-			f" Start {self.pointer} Start the program.\n"
+			f" Begin {self.pointer} Start the program.\n"
 			f" Stop {self.pointer} Pause the program.\n"
 			f"{self.divider}\n"
 			)

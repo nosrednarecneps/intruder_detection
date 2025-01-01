@@ -5,13 +5,14 @@ from services.env_manager import EnvManager
 class DistanceManager:
 	def __init__(self):
 		self.env_manager = EnvManager()
-		self.default_distance = float(self.env_manager.getEnv('DEFAULT_DISTANCE'))
-		self.change_distance = float(self.env_manager.getEnv('CHANGE_DISTANCE'))
 		
 		self.trig_pin = PinNumber(int(self.env_manager.getEnv('TRIG_PIN')))
 		self.echo_pin = PinNumber(int(self.env_manager.getEnv('ECHO_PIN')))
 		
 		self.sensor = UltrasonicSensor(self.trig_pin, self.echo_pin)
+		
+		self.default_distance = float(self.env_manager.getEnv('DEFAULT_DISTANCE'))
+		self.change_distance = float(self.env_manager.getEnv('CHANGE_DISTANCE'))
 		
 	def scanDistance(self):
 		return self.sensor.measure_distance()
@@ -36,6 +37,7 @@ class DistanceManager:
 		self.change_distance = float(self.env_manager.getEnv('CHANGE_DISTANCE'))
 		print(f"New change distance: {self.change_distance}")
 		
+
 
 
 		

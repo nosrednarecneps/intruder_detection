@@ -1,5 +1,6 @@
 from console.help import Help
 from console.commands import Commands
+from services.detection import Detection
 
 import sys
 from abc import ABC, abstractmethod
@@ -8,6 +9,7 @@ class Navigate(ABC):
 	def __init__(self):
 		self.commands = Commands()
 		self.help = Help()
+		self.detection = Detection()
 		
 		self.exit_command = self.commands.getExit()
 		self.help_command = self.commands.getHelp()

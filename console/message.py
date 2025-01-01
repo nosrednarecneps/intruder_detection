@@ -1,8 +1,12 @@
+from console.commands import Commands
+
 from abc import ABC, abstractmethod
+
 class Message(ABC):
 	def __init__(self):
 		self.divider = "-" * 30
 		self.pointer = ":"
+		self.commands = Commands()
 		self.message = self.message()
 	
 	def getMessage(self):
