@@ -1,9 +1,9 @@
 from services.send_email import SendEmail
-from services.env_manager import EnvManager
+from services.base_manager import BaseManager
 
-class EmailSetup():
+class EmailSetup(BaseManager):
 	def __init__(self):
-		self.env_manager = EnvManager()
+		super().__init__()
 		self.email = self.env_manager.getEnv('EMAIL')
 		self.verified = self.env_manager.getEnv('VERIFIED')
 		self.send_email = SendEmail()
@@ -13,16 +13,13 @@ class EmailSetup():
 		self.verification_code = self.send_email.generate_verification_code()
 
 	def getEmail(self):
-		if self.verified == "True":
-			return self.email
-		else:
-			print("Email is not verified")
+		return self.email
 		
 	def setEmail(self, newEmail):
 		self.env_manager.setEnv('EMAIL', newEmail)
 		self.env_manager.setEnv('VERIFIED', 'False')
 		self.email = self.env_manager.getEnv('EMAIL')
-		self.verified = ast.literal_eval(self.env_manager.getEnv('VERIFIED'))
+		self.verified = self.env_manager.getEnv('VERIFIED')
 		
 	def sendVerification(self, newEmail):
 		self.generateNewVerificationCode()

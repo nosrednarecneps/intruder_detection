@@ -1,6 +1,8 @@
 from console.navigate import Navigate
 from console.settingspage_help import SettingsHelp 
-from services.distance_manager import DistanceManager
+
+import asyncio
+import aioconsole
 
 class Settings(Navigate):
 	def __init__(self):		
@@ -13,25 +15,25 @@ class Settings(Navigate):
 		self.go_back = False
 		super().__init__()
 		
-	def compareInput(self, user_input):
-		self.sourceCommandCheck(user_input)
+	async def compareInput(self, user_input):
+		await self.sourceCommandCheck(user_input)
 		if user_input == self.distance_command:
 			self.setupDistance()
 		elif user_input == self.login_command:
-			self.login()
+			await self.login()
 		elif user_input == self.timeout_command:
-			self.setupTimeout()
+			await self.setupTimeout()
 			
 	def getHomePage(self):
 		self.is_homepage = True
 		
-	def getPage(self):
+	async def getPage(self):
 		self.is_homepage = False
 		display_screen = True
 		while not self.is_homepage:
 			self.helpMessage(display_screen)
-			user_command = (input("Enter command: ")).lower()
-			self.compareInput(user_command)
+			user_command = (await aioconsole.ainput("Enter command: ")).lower()
+			await self.compareInput(user_command)
 			display_screen = False
 			
 	def helpMessage(self, isTrue=True):
@@ -42,29 +44,69 @@ class Settings(Navigate):
 	def setupDistance(self):
 		self.detection.setDefaultDistance(self.detection.scanDistance())
 	
-	def login(self):
+	async def login(self):
 		self.go_back = False
-		while go_back is False:
-			print(f"Current email: {self.detection.getEmail}")
-			user_command = (input("Enter email: ")).lower()
+		while self.go_back is False:
+			print(f"Current email: {self.detection.getEmail()}")
+			user_command = (await aioconsole.ainput("Enter email: ")).lower()
 			if user_command == 'back':
 				self.go_back = True
 			else:
-				try:
-					self.verify()
-				except ValueError:
-					break
+				self.detection.sendVerification(user_command)
+				await self.verify(user_command)
 				
-	def verify(self):
-		while go_back is False:
-			self.detection.email_setup()
-			user_code = (input("Enter verification code: "))
+	async def verify(self, email):
+		while self.go_back is False:
+			user_command = (await aioconsole.ainput("Enter verification code: ")).lower()
 			if user_command == 'back':
 				self.go_back = True
 			else:
-				verifyAccount(user_code)
+				self.detection.verifyAccount(user_command)
+				self.go_back = True
 				
-	def setupTimeout(self):
-		pass
+	async def setupTimeout(self):
+		print(f"Current timeout: {self.detection.getTimeoutDate(True)}")
+		print(" - To keep the time, simply [enter]")
+		self.go_back = False
+		await self.setYear()
+		await self.setMonth()
+		
+	async def setYear(self):
+		is_time_set = False
+		while self.go_back is False and is_time_set is False:
+			user_command = (await aioconsole.ainput("Enter Year: ")).lower()
+			if user_command == 'back':
+				self.go_back = True
+			else:
+				if user_command == "":
+					is_time_set = True
+				else:
+					current_date = self.detection.getCurrentDate()
+					current_year = self.detection.getYear(current_date)
+					if current_year > int(user_command):
+						print("Year cannot be less than current time")
+					else:
+						self.detection.setYear(int(user_command))
+						is_time_set = True
+					
+	async def setMonth(self):
+		is_time_set = False
+		while self.go_back is False and is_time_set is False:
+			user_command = (await aioconsole.ainput("Enter Month: ")).lower()
+			if user_command == 'back':
+				self.go_back = True
+			else:
+				if user_command == "":
+					is_time_set = True
+				else:
+					current_date = self.detection.getCurrentDate()
+					current_month = self.detection.getMonth(current_date)
+					if current_month > int(user_command):
+						print("Month cannot be less than current time")
+					else:
+						self.detection.setMonth(int(user_command))
+						is_time_set = True
+					
+		
 		
 		

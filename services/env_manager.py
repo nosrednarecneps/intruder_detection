@@ -12,7 +12,10 @@ class EnvManager:
 		load_dotenv(dotenv_path=self.env_file_path)
 	
 	def getEnv(self, key):
-		return os.getenv(key)
+		value = os.getenv(key)  # Assuming you're using `os.getenv` or some other method
+		if value is None:
+			raise ValueError(f"Environment variable {key} not set!")
+		return value
 		
 	def setEnv(self, key, value):
 		with open(self.env_file_path, 'r') as file:

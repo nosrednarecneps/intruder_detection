@@ -37,6 +37,8 @@ class Home(Navigate):
 		await self.sourceCommandCheck(user_input)
 		if user_input == self.start_command:
 			await self.start.getPage()
+			await asyncio.sleep(0.1)
 		elif user_input == self.settings_command:
 			await self.settings.getPage()
+			await asyncio.sleep(0.1)
 

@@ -2,10 +2,11 @@ from components.pin_number import PinNumber
 from components.ultrasonic_sensor import UltrasonicSensor
 from services.env_manager import EnvManager
 
-class DistanceManager:
+from services.base_manager import BaseManager
+
+class DistanceManager(BaseManager):
 	def __init__(self):
-		self.env_manager = EnvManager()
-		
+		super().__init__()
 		self.trig_pin = PinNumber(int(self.env_manager.getEnv('TRIG_PIN')))
 		self.echo_pin = PinNumber(int(self.env_manager.getEnv('ECHO_PIN')))
 		

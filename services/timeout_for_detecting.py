@@ -1,9 +1,9 @@
 from datetime import datetime
-from services.env_manager import EnvManager
+from services.base_manager import BaseManager
 
-class TimeoutForDetecting():
+class TimeoutForDetecting(BaseManager):
 	def __init__(self):
-		self.env_manager = EnvManager()
+		super().__init__()
 		
 		self.sec = int(self.env_manager.getEnv('SECOND'))
 		self.minute = int(self.env_manager.getEnv('MINUTE'))
@@ -29,31 +29,61 @@ class TimeoutForDetecting():
 		self.month = int(self.env_manager.getEnv('MONTH'))
 		self.year = int(self.env_manager.getEnv('YEAR'))
 	
-	def getCurrentDate(self):
-		return datetime.now()
+	def getCurrentDate(self, as_string=False):
+		date = datetime.now()
+		if as_string:
+			return date.strftime("%Y-%m-%d %H:%M")
+		else:
+			return date
 	
-	def getTimeoutDate(self):
-		return datetime(self.year, self.month, self.day, self.hour, self.minute, self.sec)
+	def getTimeoutDate(self, as_string=False):
+		date = datetime(self.year, self.month, self.day, self.hour, self.minute, self.sec)
+		if as_string:
+			return date.strftime("%Y-%m-%d %H:%M")
+		else:
+			return date
 	
-	def getSec(self):
-		return self.sec
-		
-	def getMinute(self):
-		return self.minute
-		
-	def getHour(self):
-		return self.hour
-	
-	def getDay(self):
-		return self.day
-	
-	def getYear(self):
-		return self.year
+	def getSec(self, date):
+		if not isinstance(date, datetime):
+			raise ValueError("The 'date' parameter must be a datetime object.")
+		else:
+			return date.second
+			
+	def getMin(self, date):
+		if not isinstance(date, datetime):
+			raise ValueError("The 'date' parameter must be a datetime object.")
+		else:
+			return date.minute
+			
+	def getHour(self, date):
+		if not isinstance(date, datetime):
+			raise ValueError("The 'date' parameter must be a datetime object.")
+		else:
+			return date.hour
+			
+	def getDay(self, date):
+		if not isinstance(date, datetime):
+			raise ValueError("The 'date' parameter must be a datetime object.")
+		else:
+			return date.day
+			
+	def getMonth(self, date):
+		if not isinstance(date, datetime):
+			raise ValueError("The 'date' parameter must be a datetime object.")
+		else:
+			return date.month
+			
+	def getYear(self, date):
+		if not isinstance(date, datetime):
+			raise ValueError("The 'date' parameter must be a datetime object.")
+		else:
+			return date.year
 		
 	def setSec(self, newSec):
 		if isinstance(newSec, int):
 			if newSec < 60 or newSec >= 0:
-				self.sec = newSec
+				self.env_manager.setEnv('SECOND', str(newSec))
+				self.sec = int(self.env_manager.getEnv('SECOND'))		
 			else:
 				print("Invalid second, must be between 1 and 60")
 		else:
@@ -62,7 +92,8 @@ class TimeoutForDetecting():
 	def setMinute(self, newMinute):
 		if isinstance(newMinute, int):
 			if newMinute < 60 or newMinute >= 0:
-				self.minute = newMinute
+				self.env_manager.setEnv('MINUTE', str(newMinute))
+				self.minute = int(self.env_manager.getEnv('MINUTE'))
 			else:
 				print("Invalid second, must be between 1 and 60")
 		else:
@@ -75,16 +106,22 @@ class TimeoutForDetecting():
 					print("Invalid hour, must be between 1 and 12")
 				if isAM:
 					if newHour == 12:
-						self.hour = 0  # 12 AM is midnight (00:00)
+						hour = 0  # 12 AM is midnight (00:00)
 					else:
-						self.hour = newHour  # AM hour stays as it is
+						hour = newHour  # AM hour stays as it is
+					self.env_manager.setEnv('HOUR', str(hour))
+					self.hour = int(self.env_manager.getEnv('HOUR'))
 				else:
 					if newHour == 12:
-						self.hour = newHour  # 12 PM is noon (12:00)
+						hour = newHour  # 12 PM is noon (12:00)
 					else:
-						self.hour = newHour + 12  # PM hour is 12+ hour
+						hour = newHour + 12  # PM hour is 12+ hour
+					self.env_manager.setEnv('HOUR', str(hour))
+					self.hour = int(self.env_manager.getEnv('HOUR'))
 			else:
-				self.hour = newHour
+				hour = newHour
+				self.env_manager.setEnv('HOUR', str(hour))
+				self.hour = int(self.env_manager.getEnv('HOUR'))
 		else:
 			print("Invalid value: Not an integer")
 		
@@ -92,7 +129,8 @@ class TimeoutForDetecting():
 		if isinstance(newDay, int):
 			try:
 				datetime(self.getYear(), self.getMonth(), newDay)
-				self.day = newDay
+				self.env_manager.setEnv('DAY', str(newDay))
+				self.day = int(self.env_manager.getEnv('DAY'))
 			except ValueError as e:
 				print(f"ValueError: {e}")
 		else:
@@ -102,19 +140,24 @@ class TimeoutForDetecting():
 		if isinstance(newMonth, int):
 			if 1 <= newMonth <= 12:
 				self.month = newMonth
+				self.env_manager.setEnv('MONTH', str(newMonth))
+				self.month = int(self.env_manager.getEnv('MONTH'))
 			else:
-				raise ValueError("Invalid month, must be between 1 and 12")
+				print("Invalid month, must be between 1 and 12")
 		elif isinstance(newMonth, str):
 			try:
 				date_month = datetime.strptime(newMonth.title(), "%B")
-				self.month = date_month.month
+				_newMonth = date_month.month
+				self.env_manager.setEnv('MONTH', str(_newMonth))
+				self.month = int(self.env_manager.getEnv('MONTH'))
 			except ValueError:
-				raise ValueError(f"Invalid month name: {newMonth}")
+				print(f"Invalid month name: {newMonth}")
 			
 		
 	def setYear(self, newYear):
 		if isinstance(newYear, int):
-			self.year = newYear
+			self.env_manager.setEnv('YEAR', str(newYear))
+			self.year = int(self.env_manager.getEnv('YEAR'))
 		else:
 			print("Invalid value: Not an integer")
 

@@ -10,8 +10,8 @@ class SettingsHelp(Message):
 			f"{self.divider}\n"
 			f"These commands will:\n"
 			f" Distance {self.pointer} Set the scanning distance.\n"
-			f" Email {self.pointer} Setup your email for the Emergency Messages.\n"
-			f" Timeout {self.divider} Setup the timeout to end scanning. \n"
-			f" Back {self.divider} Move back the menu. \n"
+			f" Login {self.pointer} Setup your email for the Emergency Messages.\n"
+			f" Timeout {self.pointer} Setup the timeout to end scanning. \n"
+			f" Back {self.pointer} Move back the menu."
 			)
 		return message

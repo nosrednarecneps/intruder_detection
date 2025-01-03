@@ -19,7 +19,7 @@ class Start(Navigate):
 			self.is_scanning = True
 			await self.startDetection()
 			
-	async def getHomePage(self):
+	def getHomePage(self):
 		self.is_homepage = True
 			
 	async def getPage(self):

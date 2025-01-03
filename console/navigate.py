@@ -15,13 +15,15 @@ class Navigate(ABC):
 		self.help_command = self.commands.getHelp()
 		self.home_command = self.commands.getHome()
 		
+		self.detection.setTimeoutToCurrentDate()
+		
 	@abstractmethod
 	async def compareInput(self, user_input):
 		await self.sourceCommandCheck(user_input)
 			
 	async def sourceCommandCheck(self, user_input):
 		if user_input == self.home_command:
-			await self.getHomePage()
+			self.getHomePage()
 		elif user_input == self.help_command:
 			self.helpMessage()
 		elif user_input == self.exit_command:

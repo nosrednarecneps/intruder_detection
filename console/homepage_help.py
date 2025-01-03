@@ -10,8 +10,7 @@ class HomepageHelp(Message):
 			f"{self.divider}\n"
 			f"These commands will:\n"
 			f" Start {self.pointer} Go to the home page.\n"
-			f" Settings {self.pointer} Customize settings for program.\n"
-			f"{self.divider}\n"
+			f" Settings {self.pointer} Customize settings for program."
 			)
 		return message
 		

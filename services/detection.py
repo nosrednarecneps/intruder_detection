@@ -7,9 +7,8 @@ import time
 
 import asyncio
 
-class Detection(DistanceManager, EmailSetup):
+class Detection(DistanceManager, EmailSetup, TimeoutForDetecting):
     def __init__(self):
-        #Not getting EmailSetup __init__
         super().__init__()
         self.send_email = SendEmail()
         self.timeout_for_detecting = TimeoutForDetecting()
@@ -25,7 +24,7 @@ class Detection(DistanceManager, EmailSetup):
             self.bigChangeInDistance = True
     
     def timeoutCheck(self):
-        if self.timeout_for_detecting.getTimeoutDate() < self.timeout_for_detecting.getCurrentDate():
+        if self.getTimeoutDate() < self.getCurrentDate():
             print("Timeout Reached...")
             self.timeout = True
     
