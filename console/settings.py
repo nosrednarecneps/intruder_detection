@@ -70,6 +70,9 @@ class Settings(Navigate):
 		self.go_back = False
 		await self.setYear()
 		await self.setMonth()
+		await self.setDay()
+		await self.setHour()
+		await self.setMinute()
 		
 	async def setYear(self):
 		is_time_set = False
@@ -81,13 +84,8 @@ class Settings(Navigate):
 				if user_command == "":
 					is_time_set = True
 				else:
-					current_date = self.detection.getCurrentDate()
-					current_year = self.detection.getYear(current_date)
-					if current_year > int(user_command):
-						print("Year cannot be less than current time")
-					else:
-						self.detection.setYear(int(user_command))
-						is_time_set = True
+					self.detection.setYear(int(user_command))
+					is_time_set = True
 					
 	async def setMonth(self):
 		is_time_set = False
@@ -99,13 +97,66 @@ class Settings(Navigate):
 				if user_command == "":
 					is_time_set = True
 				else:
-					current_date = self.detection.getCurrentDate()
-					current_month = self.detection.getMonth(current_date)
-					if current_month > int(user_command):
-						print("Month cannot be less than current time")
-					else:
-						self.detection.setMonth(int(user_command))
+					self.detection.setMonth(int(user_command))
+					is_time_set = True
+						
+	async def setDay(self):
+		is_time_set = False
+		while self.go_back is False and is_time_set is False:
+			user_command = (await aioconsole.ainput("Enter Day: ")).lower()
+			if user_command == 'back':
+				self.go_back = True
+			else:
+				if user_command == "":
+					is_time_set = True
+				else:
+					self.detection.setDay(int(user_command))
+					is_time_set = True
+					
+	async def setHour(self):
+		is_time_set = False
+		while self.go_back is False and is_time_set is False:
+			user_command = (await aioconsole.ainput("'Military' or 'Regular' hour format?: ")).lower()
+			if user_command == 'back':
+				self.go_back = True
+			elif user_command == "":
+				is_time_set = True					
+			else:
+				user_command_two = (await aioconsole.ainput("Enter Hour: ")).lower()
+				if user_command_two == 'back':
+					self.go_back = True
+				elif user_command_two == "":
 						is_time_set = True
+				else:
+					if user_command == 'military':
+						self.detection.setHour(int(user_command_two))
+						is_time_set = True
+					else:
+						user_command_three = (await aioconsole.ainput("AM or PM?: ")).lower()
+						if user_command_three == 'back':
+							self.go_back = True				
+						elif user_command_three == '':
+							self.is_time_set = True				
+						elif user_command_three == 'am':
+							self.detection.setHour(int(user_command_two), True)
+							is_time_set = True
+						elif user_command_three == 'pm':
+							self.detection.setHour(int(user_command_two), False)
+							is_time_set = True
+									
+					
+	async def setMinute(self):
+		is_time_set = False
+		while self.go_back is False and is_time_set is False:
+			user_command = (await aioconsole.ainput("Enter Minute: ")).lower()
+			if user_command == 'back':
+				self.go_back = True
+			else:
+				if user_command == "":
+					is_time_set = True
+				else:
+					self.detection.setMinute(int(user_command))
+					is_time_set = True
 					
 		
 		

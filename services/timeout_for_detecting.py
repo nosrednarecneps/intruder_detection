@@ -42,43 +42,8 @@ class TimeoutForDetecting(BaseManager):
 			return date.strftime("%Y-%m-%d %H:%M")
 		else:
 			return date
-	
-	def getSec(self, date):
-		if not isinstance(date, datetime):
-			raise ValueError("The 'date' parameter must be a datetime object.")
-		else:
-			return date.second
 			
-	def getMin(self, date):
-		if not isinstance(date, datetime):
-			raise ValueError("The 'date' parameter must be a datetime object.")
-		else:
-			return date.minute
-			
-	def getHour(self, date):
-		if not isinstance(date, datetime):
-			raise ValueError("The 'date' parameter must be a datetime object.")
-		else:
-			return date.hour
-			
-	def getDay(self, date):
-		if not isinstance(date, datetime):
-			raise ValueError("The 'date' parameter must be a datetime object.")
-		else:
-			return date.day
-			
-	def getMonth(self, date):
-		if not isinstance(date, datetime):
-			raise ValueError("The 'date' parameter must be a datetime object.")
-		else:
-			return date.month
-			
-	def getYear(self, date):
-		if not isinstance(date, datetime):
-			raise ValueError("The 'date' parameter must be a datetime object.")
-		else:
-			return date.year
-		
+	"""	
 	def setSec(self, newSec):
 		if isinstance(newSec, int):
 			if newSec < 60 or newSec >= 0:
@@ -88,6 +53,19 @@ class TimeoutForDetecting(BaseManager):
 				print("Invalid second, must be between 1 and 60")
 		else:
 			print("Invalid value: Not an integer")
+	"""
+	
+	def getMinute(self):
+		return self.minute
+		
+	def getDay(self):
+		return self.day
+		
+	def getMonth(self):
+		return self.month
+		
+	def getYear(self):
+		return self.year
 		
 	def setMinute(self, newMinute):
 		if isinstance(newMinute, int):

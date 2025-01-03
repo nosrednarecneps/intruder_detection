@@ -24,7 +24,7 @@ class Detection(DistanceManager, EmailSetup, TimeoutForDetecting):
             self.bigChangeInDistance = True
     
     def timeoutCheck(self):
-        if self.getTimeoutDate() < self.getCurrentDate():
+        if self.getTimeoutDate() > self.getCurrentDate():
             print("Timeout Reached...")
             self.timeout = True
     
@@ -39,6 +39,8 @@ class Detection(DistanceManager, EmailSetup, TimeoutForDetecting):
             elif self.bigChangeInDistance:
                 self.send_email.send_alert(self.email)
                 self.scanning = False
+                bigChangeInDistance = False
+                raise asyncio.CancelledError
             else:
                 await asyncio.sleep(self.checkTime)  # Use asyncio.sleep instead of synchronous sleep
                 
