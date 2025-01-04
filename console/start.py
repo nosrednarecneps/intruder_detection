@@ -43,7 +43,7 @@ class Start(Navigate):
 			
 	async def stopDetectionInput(self, task):
 		while self.is_scanning:
-			user_input = (await aioconsole.ainput("Type 'Stop' to end detection: ")).lower()
+			user_input = (await aioconsole.ainput("Type 'Stop' to end program: ")).lower()
 			if user_input == self.stop_command:
 				task.cancel()
 				self.is_scanning = False

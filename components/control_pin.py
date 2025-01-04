@@ -6,13 +6,13 @@ class ControlPin:
         self.pin_number = pin_number
         self._direction = None
         GPIO.setmode(GPIO.BCM)  # Use BCM pin numbering
+        GPIO.setwarnings(False)
         
     def set_direction(self, direction):
         if direction not in [GPIO.IN, GPIO.OUT]:
             raise ValueError("Direction must be 'IN' or 'OUT'")
         self._direction = direction
         GPIO.setup(self.pin_number.pin, self._direction)  # Use self.pin_number.pin to get the pin number
-        print(f"PIN {self.pin_number.pin} direction set to {direction}")
     
     def assign_gpio_pin(self):
         """ Assign the pin to a GPIO pin on the Raspberry Pi """
@@ -25,7 +25,6 @@ class ControlPin:
                 GPIO.setup(pin, GPIO.OUT)  # Configure the pin as output
             else:
                 raise ValueError("Can only assign direction to 'IN' and 'OUT'")
-            print(f"Pin {pin} has been assigned to a GPIO pin.")
         except ValueError as e:
             print(f"Error: {e}")
             

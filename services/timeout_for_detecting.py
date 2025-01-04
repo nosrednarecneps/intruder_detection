@@ -72,6 +72,7 @@ class TimeoutForDetecting(BaseManager):
 			if newMinute < 60 or newMinute >= 0:
 				self.env_manager.setEnv('MINUTE', str(newMinute))
 				self.minute = int(self.env_manager.getEnv('MINUTE'))
+				print(self.minute)
 			else:
 				print("Invalid second, must be between 1 and 60")
 		else:

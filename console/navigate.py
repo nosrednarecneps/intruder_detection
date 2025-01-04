@@ -14,9 +14,7 @@ class Navigate(ABC):
 		self.exit_command = self.commands.getExit()
 		self.help_command = self.commands.getHelp()
 		self.home_command = self.commands.getHome()
-		
-		self.detection.setTimeoutToCurrentDate()
-		
+				
 	@abstractmethod
 	async def compareInput(self, user_input):
 		await self.sourceCommandCheck(user_input)
