@@ -11,9 +11,15 @@ class EmailSetup(BaseManager):
 		
 	def generateNewVerificationCode(self):
 		self.verification_code = self.send_email.generate_verification_code()
+		
+	def getVerificationCode(self):
+		return self.verification_code
 
-	def getEmail(self):
-		return self.email
+	def getEmail(self, from_env=True):
+		if from_env:
+			return self.env_manager.getEnv('EMAIL')
+		else:
+			return self.email
 		
 	def setEmail(self, newEmail):
 		self.env_manager.setEnv('EMAIL', newEmail)
@@ -24,10 +30,10 @@ class EmailSetup(BaseManager):
 	def sendVerification(self, newEmail):
 		self.generateNewVerificationCode()
 		self.setEmail(newEmail)
-		self.send_email.send_verification_code(self.email, self.verification_code)
+		self.send_email.send_verification_code(self.getEmail(), self.getVerificationCode())
 		
 	def verifyAccount(self, verification_code):
-		if int(verification_code) == self.verification_code:
+		if int(verification_code) == self.getVerificationCode():
 			self.env_manager.setEnv('VERIFIED', 'True')
 			self.verified = self.env_manager.getEnv('VERIFIED')
 			print("Verification successful!")

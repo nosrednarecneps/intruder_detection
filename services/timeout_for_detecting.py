@@ -4,25 +4,6 @@ from services.base_manager import BaseManager
 class TimeoutForDetecting(BaseManager):
 	def __init__(self):
 		super().__init__()
-		
-		self.sec = int(self.env_manager.getEnv('SECOND'))
-		self.minute = int(self.env_manager.getEnv('MINUTE'))
-		self.hour = int(self.env_manager.getEnv('HOUR'))
-		self.day = int(self.env_manager.getEnv('DAY'))
-		self.month = int(self.env_manager.getEnv('MONTH'))
-		self.year = int(self.env_manager.getEnv('YEAR'))
-	
-	def setTimeoutToCurrentDate(self):
-		current_time = self.getCurrentDate()
-		
-		self.env_manager.setEnv('SECOND', current_time.second)
-		self.env_manager.setEnv('MINUTE', current_time.minute)
-		self.env_manager.setEnv('HOUR', current_time.hour)
-		self.env_manager.setEnv('DAY', current_time.day)
-		self.env_manager.setEnv('MONTH', current_time.month)
-		self.env_manager.setEnv('YEAR', current_time.year)
-		
-		self.sec = int(self.env_manager.getEnv('SECOND'))
 		self.minute = int(self.env_manager.getEnv('MINUTE'))
 		self.hour = int(self.env_manager.getEnv('HOUR'))
 		self.day = int(self.env_manager.getEnv('DAY'))
@@ -37,42 +18,47 @@ class TimeoutForDetecting(BaseManager):
 			return date
 	
 	def getTimeoutDate(self, as_string=False):
-		date = datetime(self.year, self.month, self.day, self.hour, self.minute, self.sec)
+		date = datetime(self.getYear(), self.getMonth(), self.getDay(), self.getHour(), self.getMinute())
 		if as_string:
 			return date.strftime("%Y-%m-%d %H:%M")
 		else:
 			return date
-			
-	"""	
-	def setSec(self, newSec):
-		if isinstance(newSec, int):
-			if newSec < 60 or newSec >= 0:
-				self.env_manager.setEnv('SECOND', str(newSec))
-				self.sec = int(self.env_manager.getEnv('SECOND'))		
-			else:
-				print("Invalid second, must be between 1 and 60")
-		else:
-			print("Invalid value: Not an integer")
-	"""
 	
-	def getMinute(self):
-		return self.minute
+	def getMinute(self, from_env=True):
+		if from_env:
+			return int(self.env_manager.getEnv('MINUTE'))
+		else:
+			return self.minute
+			
+	def getHour(self, from_env=True):
+		if from_env:
+			return int(self.env_manager.getEnv('HOUR'))
+		else:
+			return self.hour
 		
-	def getDay(self):
-		return self.day
+	def getDay(self, from_env=True):
+		if from_env:
+			return int(self.env_manager.getEnv('DAY'))
+		else:
+			return self.day
 		
-	def getMonth(self):
-		return self.month
+	def getMonth(self, from_env=True):
+		if from_env:
+			return int(self.env_manager.getEnv('MONTH'))
+		else:
+			return self.month
 		
-	def getYear(self):
-		return self.year
+	def getYear(self, from_env=True):
+		if from_env:
+			return int(self.env_manager.getEnv('YEAR'))
+		else:
+			return self.year
 		
 	def setMinute(self, newMinute):
 		if isinstance(newMinute, int):
 			if newMinute < 60 or newMinute >= 0:
 				self.env_manager.setEnv('MINUTE', str(newMinute))
 				self.minute = int(self.env_manager.getEnv('MINUTE'))
-				print(self.minute)
 			else:
 				print("Invalid second, must be between 1 and 60")
 		else:

@@ -18,11 +18,17 @@ class DistanceManager(BaseManager):
 	def scanDistance(self):
 		return self.sensor.measure_distance()
 	
-	def getDefaultDistance(self):
-		return self.default_distance
+	def getDefaultDistance(self, from_env=True):
+		if from_env:
+			return float(self.env_manager.getEnv('DEFAULT_DISTANCE'))
+		else:
+			return self.default_distance
 		
-	def getChangeDistance(self):
-		return self.change_distance
+	def getChangeDistance(self, from_env=True):
+		if from_env:
+			return float(self.env_manager.getEnv('CHANGE_DISTANCE'))
+		else:
+			return self.change_distance
 		
 	def setDefaultDistance(self, distance):
 		if distance < 0:

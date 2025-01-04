@@ -19,18 +19,18 @@ class Detection(DistanceManager, EmailSetup, TimeoutForDetecting):
         
     def scan(self):
         distance = self.scanDistance()
-        if distance < (self.default_distance - self.change_distance):
+        if distance < (self.getDefaultDistance() - self.getChangeDistance()):
             self.bigChangeInDistance = True
             print(f"\nBig Change in Distance Detected: {distance}")
     
     def timeoutCheck(self):
         if self.getTimeoutDate() < self.getCurrentDate():
-            print(self.getTimeoutDate())
-            print(self.getCurrentDate())
             print("Timeout Reached...")
             self.timeout = True
     
     async def start(self):
+        print(f"  Timeout Date: {self.getTimeoutDate()}")
+        print(f"  Current Date: {self.getCurrentDate()}")
         self.scanning = True
         self.timeout = False
         self.bigChangeInDistance = False
